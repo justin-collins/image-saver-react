@@ -1,4 +1,4 @@
-import { ipcMain } from 'electron';
+import { BrowserWindow, ipcMain } from 'electron';
 import { MediaService } from './media.service';
 import { MediaKeys } from './media.keys';
 import { Media, MediaFilter } from './media.types';
@@ -30,5 +30,10 @@ export const MediaRouter = () => {
 	});
 	ipcMain.handle(MediaKeys.DELETE_ALL_TRASHED, () => {
 		return MediaService.deleteAllTrashedMedia();
+	});
+	ipcMain.handle(MediaKeys.DOWNLOAD, (event, url: string) => {
+		const window = BrowserWindow.fromWebContents(event.sender);
+
+    	window?.webContents.downloadURL(url);
 	});
 };

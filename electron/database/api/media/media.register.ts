@@ -12,6 +12,7 @@ export const MediaRegister = {
 		trashMedia: (media: Media) => ipcRenderer.invoke(MediaKeys.TRASH, media),
 		untrashMedia: (media: Media) => ipcRenderer.invoke(MediaKeys.UNTRASH, media),
 		deleteMedia: (media: Media) => ipcRenderer.invoke(MediaKeys.DELETE, media),
-		deleteAllTrashedMedia: () => ipcRenderer.invoke(MediaKeys.DELETE_ALL_TRASHED)
+		deleteAllTrashedMedia: () => ipcRenderer.invoke(MediaKeys.DELETE_ALL_TRASHED),
+		download: (url: string) => ipcRenderer.invoke(MediaKeys.DOWNLOAD, url)
 	}
 };

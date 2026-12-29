@@ -2,7 +2,6 @@ import { Button, Tooltip } from "@mantine/core";
 import { IconArrowLeft, IconArrowRight, IconDownload, IconInfoCircle, IconPhoto, IconPhotoCancel, IconRotateClockwise2 } from "@tabler/icons-react";
 import styles from './media-detail-header.module.css';
 import { useMediaContext } from "@iv/context";
-import { Media } from "@api/media";
 
 export const MediaDetailHeader = () => {
 	const { 
@@ -35,7 +34,8 @@ export const MediaDetailHeader = () => {
 	};
 
 	const downloadMedia = () => {
-
+		if (!selectedMedia?.url) return;
+		window.api.MediaService.download(selectedMedia?.url);
 	};
 
 	const toggleSlideshow = () => {

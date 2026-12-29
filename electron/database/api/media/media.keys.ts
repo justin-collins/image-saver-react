@@ -9,5 +9,6 @@ export const MediaKeys = {
 	TRASH: `${serviceName}:trash`,
 	UNTRASH: `${serviceName}:untrash`,
 	DELETE: `${serviceName}:delete`,
-	DELETE_ALL_TRASHED: `${serviceName}:deletealltrashed`
+	DELETE_ALL_TRASHED: `${serviceName}:deletealltrashed`,
+	DOWNLOAD: `${serviceName}:download`
 };

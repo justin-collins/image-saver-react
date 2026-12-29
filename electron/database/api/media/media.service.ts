@@ -11,6 +11,7 @@ export interface MediaServiceType {
 	untrashMedia: (media: Media) => Promise<Media>;
 	deleteMedia: (media: Media) => Promise<void>;
 	deleteAllTrashedMedia: () => Promise<void>;
+	download: (url: string) => Promise<void>;
 }
 
 const getBulk = (trashed: boolean) => {
