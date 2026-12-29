@@ -32,29 +32,32 @@ export const MediaPreview = ({ media }: MediaPreviewProps) => {
 	return (
 		<div className={styles.mediaPreview} onClick={() => navigateToMediaDetail(media)}>
 			<MediaRenderer media={media} />
-			{!showConfirmTrash ? (
-				<div className={styles.mediaTitle}>
-					<Text lineClamp={6}>{media.title}</Text>
-					<Tooltip label="Trash">
-						<ActionIcon
-							variant="light" 
-							aria-label="Trash" 
-							color="red"
-							onClick={() => setShowConfirmTrash(true)}
-						>
-							<IconTrash />
-						</ActionIcon>
-					</Tooltip>
-				</div>
-			) : 
-				<div className={styles.confirmTrash}>
-					<Text ta="center">Trashing <Text c="dimmed" lineClamp={6} component="span">&quot;{media.title}&quot;</Text></Text>
-					<div className={styles.buttonWrapper}>
-						<Button color="red" onClick={trashMediaConfirmed}>Trash</Button>
-						<Button variant="outline" onClick={() => setShowConfirmTrash(false)}>Cancel</Button>
+			
+			<div onClick={e => e.stopPropagation()}>
+				{!showConfirmTrash ? (
+					<div className={styles.mediaTitle}>
+						<Text lineClamp={6}>{media.title}</Text>
+						<Tooltip label="Trash">
+							<ActionIcon
+								variant="light" 
+								aria-label="Trash" 
+								color="red"
+								onClick={() => setShowConfirmTrash(true)}
+							>
+								<IconTrash />
+							</ActionIcon>
+						</Tooltip>
 					</div>
-				</div>
-			}
+				) : 
+					<div className={styles.confirmTrash}>
+						<Text ta="center">Trashing <Text c="dimmed" lineClamp={6} component="span">&quot;{media.title}&quot;</Text></Text>
+						<div className={styles.buttonWrapper}>
+							<Button color="red" onClick={trashMediaConfirmed}>Trash</Button>
+							<Button variant="outline" onClick={() => setShowConfirmTrash(false)}>Cancel</Button>
+						</div>
+					</div>
+				}
+			</div>
 		</div>
 	);
 };

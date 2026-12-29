@@ -1,0 +1,12 @@
+.mediaDetailHeader {
+	background-color: #228be6;
+	padding: 10px;
+}
+
+.navContainer {
+	height: 100%;
+	display: flex;
+	gap: 8px;
+	justify-content: center;
+	align-items: center;
+}

@@ -16,6 +16,9 @@ export const MediaRouter = () => {
 	ipcMain.handle(MediaKeys.GET_BYID, (event, mediaId: number) => {
 		return MediaService.getMediaById(mediaId);
 	});
+	ipcMain.handle(MediaKeys.UPDATE, (event, media: Media) => {
+		return MediaService.updateMedia(media);
+	});
 	ipcMain.handle(MediaKeys.TRASH, (event, media: Media) => {
 		return MediaService.trashMedia(media);
 	});

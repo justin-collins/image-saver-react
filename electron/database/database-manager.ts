@@ -31,12 +31,12 @@ const selectAll = (sql: string): unknown[] => {
 	return db.prepare(sql).all();
 };
 
-const insert = (sql: string): RunResult => {
-	return db.prepare(sql).run();
+const insert = (sql: string, values?: unknown): RunResult => {
+	return db.prepare(sql).run(values);
 };
 
-const update = (sql: string): RunResult => {
-	return db.prepare(sql).run();
+const update = (sql: string, values?: unknown): RunResult => {
+	return db.prepare(sql).run(values);
 };
 
 const dbDelete = (sql: string): RunResult => {

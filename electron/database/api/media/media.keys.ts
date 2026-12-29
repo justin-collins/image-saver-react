@@ -5,6 +5,7 @@ export const MediaKeys = {
 	GET_ALL_TRASHED: `${serviceName}:getalltrashed`,
 	GET_FILTERED: `${serviceName}:getfiltered`,
 	GET_BYID: `${serviceName}:getById`,
+	UPDATE: `${serviceName}:updateMedia`,
 	TRASH: `${serviceName}:trash`,
 	UNTRASH: `${serviceName}:untrash`,
 	DELETE: `${serviceName}:delete`,

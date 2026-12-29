@@ -3,6 +3,7 @@ import { useParams } from "react-router";
 import { MediaRenderer } from "@iv/components";
 import { useMediaContext } from "@iv/context";
 import styles from './media-detail.module.css';
+import { MediaDetailHeader } from "@iv/components/media-detail-header/media-detail-header";
 
 export const MediaDetailPage = () => {
 	const { loadMediaById, selectedMedia } = useMediaContext();
@@ -20,7 +21,10 @@ export const MediaDetailPage = () => {
 	
 	return (
 		<div className={styles.mediaDetail}>
-			<MediaRenderer media={selectedMedia} />
+			<MediaDetailHeader />
+			<div className={styles.renderSizer}>
+				<MediaRenderer media={selectedMedia} />
+			</div>
 		</div>
 	);
 };

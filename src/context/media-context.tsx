@@ -18,9 +18,11 @@ export interface UseMediaContext {
 	selectedMedia: Media | undefined;
 	setMediaFilters: Dispatch<SetStateAction<MediaFilter>>;
 	setSelectedMedia: Dispatch<SetStateAction<Media | undefined>>;
+	setSelectedMediaByIndex: (mediaIndex: number) => void;
 	loadMediaById: (mediaId: number) => Promise<void>;
 	trashMedia: (media: Media) => Promise<void>;
 	untrashMedia: (media: Media) => Promise<void>;
+	rotateMedia: (media: Media, newRotation: number) => Promise<Media>;
 };
 
 const defaultMediaFilters: MediaFilter = {
@@ -58,15 +60,33 @@ export const MediaContextProvider = ({ children }: { children: ReactElement }) =
 		await loadFilteredMedia();
 	}, [loadFilteredMedia]);
 
+	const setSelectedMediaByIndex = useCallback(async (mediaIndex: number) => {
+		if (mediaIndex > mediaList.length - 1) mediaIndex = 0;
+		if (mediaIndex < 0) mediaIndex = mediaList.length - 1;
+		
+		setSelectedMedia(mediaList[mediaIndex]);
+	}, [setSelectedMedia, mediaList]);
+
+	const rotateMedia = useCallback(async (media: Media, newRotation: number): Promise<Media> => {
+		if (newRotation >= 360) newRotation = 0;
+		if (newRotation < 0) newRotation = 360;
+
+		const rotatedMedia = {...media, rotation: newRotation};
+		await window.api.MediaService.updateMedia(rotatedMedia);
+		return rotatedMedia;
+	}, []);
+
 	const value: UseMediaContext = useMemo(() => ({
 		mediaList,
 		mediaFilters,
 		selectedMedia,
 		setMediaFilters,
 		setSelectedMedia,
+		setSelectedMediaByIndex,
 		loadMediaById,
 		trashMedia,
-		untrashMedia
+		untrashMedia,
+		rotateMedia
 	}),
 	[
 		mediaList,
@@ -74,9 +94,11 @@ export const MediaContextProvider = ({ children }: { children: ReactElement }) =
 		selectedMedia,
 		setMediaFilters,
 		setSelectedMedia,
+		setSelectedMediaByIndex,
 		loadMediaById,
 		trashMedia,
-		untrashMedia
+		untrashMedia,
+		rotateMedia
 	]);
 
 	return <MediaContext.Provider value={value}>{children}</MediaContext.Provider>

@@ -6,6 +6,7 @@ export interface MediaServiceType {
 	getAllTrashedMedia: () => Promise<Media[]>;
 	getFilteredMedia: (filter: MediaFilter) => Promise<Media[]>;
 	getMediaById: (mediaId: number) => Promise<Media>;
+	updateMedia: (media: Media) => Promise<Media>;
 	trashMedia: (media: Media) => Promise<Media>;
 	untrashMedia: (media: Media) => Promise<Media>;
 	deleteMedia: (media: Media) => Promise<void>;
@@ -61,6 +62,14 @@ const getMediaById = (mediaId: number): Media => {
 	return DatabaseManager.selectAll(sql)[0] as Media;
 };
 
+const updateMedia = (media: Media): Media => {
+	const sql = `UPDATE media SET title = $title, rotation = $rotation WHERE id == ${media.id}`;
+
+	DatabaseManager.update(sql, media);
+
+	return media;
+};
+
 const trashMedia = (media: Media): Media => {
 	return changeTrashed(media, true);
 };
@@ -95,6 +104,7 @@ export const MediaService = {
 	getAllTrashedMedia,
 	getFilteredMedia,
 	getMediaById,
+	updateMedia,
 	trashMedia,
 	untrashMedia,
 	deleteMedia,
