@@ -1,10 +1,11 @@
-.drawerContainer {
+.drawer {
+	display: block;
 	height: calc(100vh - 56px);
 	position: relative;
 	float: left;
 	margin-right: 60px;
 
-	.drawerContent {
+	.content {
 		width: 0;
 		padding: 0;
 		overflow: hidden;
@@ -15,7 +16,7 @@
 		transition: width 300ms ease-out, padding 300ms ease-out;
 	}
 
-	.drawerToggleButton {
+	.toggleButton {
 		width: 40px;
 		height: 100%;
 		position: absolute;
@@ -38,13 +39,13 @@
 	&.open {
 		left: 0;
 
-		.drawerContent {
+		.content {
 			width: 200px;
 			padding: 20px;
 			visibility: visible;
 		}
 
-		.drawerToggleButton .chevronIcon {
+		.toggleButton .chevronIcon {
 			transform: rotate(180deg);
 		}
 	}
