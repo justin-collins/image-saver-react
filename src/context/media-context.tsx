@@ -61,9 +61,6 @@ export const MediaContextProvider = ({ children }: { children: ReactElement }) =
 	}, [loadFilteredMedia]);
 
 	const setSelectedMediaByIndex = useCallback(async (mediaIndex: number) => {
-		if (mediaIndex > mediaList.length - 1) mediaIndex = 0;
-		if (mediaIndex < 0) mediaIndex = mediaList.length - 1;
-		
 		setSelectedMedia(mediaList[mediaIndex]);
 	}, [setSelectedMedia, mediaList]);
 

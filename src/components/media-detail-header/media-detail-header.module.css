@@ -1,6 +1,8 @@
 .mediaDetailHeader {
+	position: relative;
 	background-color: #228be6;
 	padding: 10px;
+	z-index: 2;
 }
 
 .navContainer {
